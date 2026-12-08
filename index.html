@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FCE8EE">
+  <title>Invitación Especial - Cumpleaños de Ana</title>
+  <meta name="description" content="Estás invitado/a al cumpleaños de Ana. Domingo 13 de diciembre, 21:00 hs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <button class="audio-toggle" id="audioToggle" aria-label="Activar o silenciar música" aria-pressed="false" title="Música">
+    <svg class="icon icon-sound-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>
+      <path d="M16.5 12a4.5 4.5 0 0 0-2.25-3.9v7.8A4.5 4.5 0 0 0 16.5 12z" fill="currentColor"/>
+      <path d="M14.25 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9.1 9.1 0 0 0 0-17.6z" fill="currentColor"/>
+    </svg>
+    <svg class="icon icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>
+      <path d="M16 9l5 5M21 9l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="scene" id="scene">
+    <section class="envelope-view" id="envelopeView" aria-label="Portada de la invitación">
+      <div class="ambient ambient-left" aria-hidden="true"></div>
+      <div class="ambient ambient-right" aria-hidden="true"></div>
+
+      <div class="garlands" aria-hidden="true">
+        <svg class="garland-svg" viewBox="0 0 390 160" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="glowSoft" x="-20%" y="-20%" width="140%" height="160%">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <radialGradient id="bulbPink" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#fff6fa"/>
+              <stop offset="100%" stop-color="#e598b0"/>
+            </radialGradient>
+            <radialGradient id="bulbRose" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ffe3ec"/>
+              <stop offset="100%" stop-color="#d46a8c"/>
+            </radialGradient>
+            <radialGradient id="bulbGold" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#fff6d6"/>
+              <stop offset="100%" stop-color="#e8c96a"/>
+            </radialGradient>
+          </defs>
+          <path d="M-10 20 Q 60 95 130 55 T 270 70 T 410 30" fill="none" stroke="#c9899f" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M-10 45 Q 80 130 170 78 T 330 95 T 420 55" fill="none" stroke="#d4a0b3" stroke-width="1.3" stroke-linecap="round"/>
+          <g class="bunting">
+            <polygon points="30,52 50,52 40,88" fill="#f2b8cc" opacity="0.9"/>
+            <polygon points="75,72 95,70 86,106" fill="#fde3b3" opacity="0.9"/>
+            <polygon points="120,58 140,60 128,96" fill="#f4aFC6" opacity="0.9"/>
+            <polygon points="165,52 185,55 172,90" fill="#fff0f4" opacity="0.95"/>
+            <polygon points="210,60 230,58 222,94" fill="#f2b8cc" opacity="0.9"/>
+            <polygon points="255,72 275,68 268,104" fill="#fde3b3" opacity="0.9"/>
+            <polygon points="300,62 320,64 308,98" fill="#f4aFC6" opacity="0.9"/>
+            <polygon points="345,48 365,52 352,86" fill="#fff0f4" opacity="0.95"/>
+          </g>
+          <g filter="url(#glowSoft)">
+            <circle class="bulb bulb-a" cx="40" cy="70" r="5.5" fill="url(#bulbPink)"/>
+            <circle class="bulb bulb-b" cx="85" cy="88" r="5" fill="url(#bulbGold)"/>
+            <circle class="bulb bulb-c" cx="130" cy="77" r="5.5" fill="url(#bulbRose)"/>
+            <circle class="bulb bulb-a" cx="175" cy="72" r="5" fill="url(#bulbPink)"/>
+            <circle class="bulb bulb-b" cx="220" cy="76" r="5.5" fill="url(#bulbGold)"/>
+            <circle class="bulb bulb-c" cx="265" cy="86" r="5" fill="url(#bulbRose)"/>
+            <circle class="bulb bulb-a" cx="310" cy="80" r="5.5" fill="url(#bulbPink)"/>
+            <circle class="bulb bulb-b" cx="355" cy="67" r="5" fill="url(#bulbGold)"/>
+          </g>
+          <g filter="url(#glowSoft)" opacity="0.9">
+            <circle class="bulb bulb-c" cx="60" cy="108" r="4.5" fill="url(#bulbRose)"/>
+            <circle class="bulb bulb-a" cx="120" cy="105" r="4.5" fill="url(#bulbGold)"/>
+            <circle class="bulb bulb-b" cx="180" cy="98" r="4.5" fill="url(#bulbPink)"/>
+            <circle class="bulb bulb-c" cx="240" cy="102" r="4.5" fill="url(#bulbRose)"/>
+            <circle class="bulb bulb-a" cx="300" cy="106" r="4.5" fill="url(#bulbGold)"/>
+          </g>
+          <g class="sparkle-group" fill="#f7d9e5">
+            <path class="twinkle t1" d="M20 30 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+            <path class="twinkle t2" d="M360 25 l1.8 4.5 4.5 1.8-4.5 1.8-1.8 4.5-1.8-4.5-4.5-1.8 4.5-1.8z"/>
+            <path class="twinkle t3" d="M195 18 l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
+            <path class="twinkle t2" d="M100 18 l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z"/>
+            <path class="twinkle t1" d="M290 15 l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-title">
+        <p class="hero-kicker">Te espero para celebrar</p>
+        <h1 class="hero-heading">
+          <span class="hero-script">Invitación</span>
+          <span class="hero-script hero-script-accent">Especial</span>
+        </h1>
+        <div class="title-sparkles" aria-hidden="true">
+          <span class="spark s1"></span>
+          <span class="spark s2"></span>
+          <span class="spark s3"></span>
+          <span class="spark s4"></span>
+          <span class="spark s5"></span>
+        </div>
+      </div>
+
+      <div class="envelope-stage">
+        <div class="envelope" id="envelope">
+          <div class="envelope-shadow" aria-hidden="true"></div>
+          <div class="envelope-back" aria-hidden="true">
+            <div class="envelope-back-inner"></div>
+          </div>
+          <div class="letter-peek" id="letterPeek" aria-hidden="true">
+            <div class="letter-peek-inner">
+              <p class="peek-script">Para vos</p>
+              <div class="peek-line"></div>
+              <div class="peek-line short"></div>
+              <div class="peek-heart">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="#e598b0"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="envelope-pocket" aria-hidden="true">
+            <div class="pocket-left"></div>
+            <div class="pocket-right"></div>
+            <div class="pocket-bottom"></div>
+          </div>
+          <div class="envelope-flap" id="envelopeFlap" aria-hidden="true">
+            <div class="flap-inner"></div>
+          </div>
+          <button class="seal" id="openSeal" aria-label="Abrir invitación" aria-controls="invitationCard" aria-expanded="false">
+            <span class="seal-ring"></span>
+            <span class="seal-inner">
+              <span class="seal-main">Abrir</span>
+            </span>
+          </button>
+        </div>
+        <p class="tap-hint" id="tapHint">
+          <span class="tap-hint-dot" aria-hidden="true"></span>
+          Tocá el sello para abrir
+        </p>
+      </div>
+
+      <div class="cake-stage" aria-label="Torta de cumpleaños decorativa">
+        <div class="cake-glow" aria-hidden="true"></div>
+        <svg class="cake-svg" viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Torta de cumpleaños con velas">
+          <defs>
+            <linearGradient id="cakeTopIcing" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff5f8"/>
+              <stop offset="100%" stop-color="#f4cddd"/>
+            </linearGradient>
+            <linearGradient id="cakeTier1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f7dbe6"/>
+              <stop offset="100%" stop-color="#e8b7cb"/>
+            </linearGradient>
+            <linearGradient id="cakeTier2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f2cddd"/>
+              <stop offset="100%" stop-color="#dca0bc"/>
+            </linearGradient>
+            <linearGradient id="cakeTier3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ecc2d4"/>
+              <stop offset="100%" stop-color="#d48eac"/>
+            </linearGradient>
+            <radialGradient id="flameGrad" cx="50%" cy="70%" r="50%">
+              <stop offset="0%" stop-color="#fff6a9"/>
+              <stop offset="45%" stop-color="#ffcc5c"/>
+              <stop offset="100%" stop-color="#ff8a5c" stop-opacity="0.0"/>
+            </radialGradient>
+            <radialGradient id="flameCore" cx="50%" cy="65%" r="45%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="60%" stop-color="#ffe27a"/>
+              <stop offset="100%" stop-color="#ffbe5c" stop-opacity="0.2"/>
+            </radialGradient>
+            <filter id="cakeShadow" x="-10%" y="-5%" width="120%" height="130%">
+              <feDropShadow dx="0" dy="8" stdDeviation="4" flood-color="#b07a8d" flood-opacity="0.25"/>
+            </filter>
+            <filter id="flameGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <ellipse cx="140" cy="232" rx="118" ry="16" fill="#e8d3da" opacity="0.55"/>
+          <ellipse cx="140" cy="226" rx="112" ry="14" fill="#f6eaee" stroke="#e8ced8" stroke-width="1.5"/>
+          <ellipse cx="140" cy="224" rx="100" ry="10" fill="none" stroke="#efd9e2" stroke-width="1"/>
+          <g filter="url(#cakeShadow)">
+            <path d="M48 170 L48 210 Q48 224 72 228 L208 228 Q232 224 232 210 L232 170 Z" fill="url(#cakeTier3)"/>
+            <ellipse cx="140" cy="170" rx="92" ry="18" fill="url(#cakeTopIcing)"/>
+            <path d="M52 178 Q58 198 66 184 Q74 204 84 186 Q94 206 104 188 Q114 204 124 188 Q134 206 144 188 Q154 204 164 188 Q174 206 184 186 Q194 204 204 186 Q214 200 224 182 L224 170 L52 170 Z" fill="#f9eef2" opacity="0.85"/>
+            <path d="M68 124 L68 162 Q68 174 90 178 L190 178 Q212 174 212 162 L212 124 Z" fill="url(#cakeTier2)"/>
+            <ellipse cx="140" cy="124" rx="72" ry="15" fill="url(#cakeTopIcing)"/>
+            <path d="M72 132 Q80 150 88 136 Q96 152 106 138 Q116 152 126 138 Q136 152 146 138 Q156 152 166 138 Q176 152 186 136 Q196 148 204 134 L204 124 L72 124 Z" fill="#fbf1f5" opacity="0.9"/>
+            <path d="M90 84 L90 116 Q90 126 108 129 L172 129 Q190 126 190 116 L190 84 Z" fill="url(#cakeTier1)"/>
+            <ellipse cx="140" cy="84" rx="50" ry="12" fill="#fff7fa"/>
+            <path d="M92 92 Q100 108 108 96 Q116 110 126 96 Q136 110 146 96 Q156 110 166 96 Q176 106 186 94 L186 84 L92 84 Z" fill="#fffafc" opacity="0.95"/>
+            <g fill="#fff6f9" stroke="#f0d5e0" stroke-width="0.8">
+              <circle cx="72" cy="172" r="4"/><circle cx="96" cy="176" r="4"/><circle cx="120" cy="177" r="4"/>
+              <circle cx="144" cy="177" r="4"/><circle cx="168" cy="176" r="4"/><circle cx="192" cy="174" r="4"/><circle cx="212" cy="170" r="3.5"/>
+              <circle cx="88" cy="126" r="3.5"/><circle cx="114" cy="129" r="3.5"/><circle cx="140" cy="130" r="3.5"/>
+              <circle cx="166" cy="129" r="3.5"/><circle cx="192" cy="126" r="3.5"/>
+            </g>
+            <g fill="#d98aab">
+              <circle cx="60" cy="198" r="2.5"/><circle cx="78" cy="206" r="2.5"/><circle cx="100" cy="210" r="2.5"/>
+              <circle cx="124" cy="212" r="2.5"/><circle cx="148" cy="212" r="2.5"/><circle cx="172" cy="210" r="2.5"/>
+              <circle cx="196" cy="206" r="2.5"/><circle cx="218" cy="198" r="2.5"/>
+            </g>
+            <g fill="#f0c6a0" opacity="0.9">
+              <circle cx="85" cy="152" r="2"/><circle cx="115" cy="156" r="2"/><circle cx="145" cy="157" r="2"/>
+              <circle cx="175" cy="155" r="2"/><circle cx="200" cy="150" r="2"/>
+            </g>
+          </g>
+          <g class="candles">
+            <g class="candle">
+              <rect x="108" y="52" width="8" height="34" rx="2" fill="#f4aFC6"/>
+              <rect x="108" y="52" width="8" height="34" rx="2" fill="url(#cakeTopIcing)" opacity="0.35"/>
+              <line x1="112" y1="52" x2="112" y2="46" stroke="#6e4b57" stroke-width="1.2" stroke-linecap="round"/>
+              <g class="flame flame-1" filter="url(#flameGlow)">
+                <ellipse cx="112" cy="38" rx="5.5" ry="8" fill="url(#flameGrad)"/>
+                <ellipse cx="112" cy="40" rx="2.8" ry="4.5" fill="url(#flameCore)"/>
+              </g>
+            </g>
+            <g class="candle">
+              <rect x="136" y="44" width="8" height="42" rx="2" fill="#efc6a3"/>
+              <rect x="136" y="44" width="8" height="42" rx="2" fill="url(#cakeTopIcing)" opacity="0.35"/>
+              <line x1="140" y1="44" x2="140" y2="38" stroke="#6e4b57" stroke-width="1.2" stroke-linecap="round"/>
+              <g class="flame flame-2" filter="url(#flameGlow)">
+                <ellipse cx="140" cy="29" rx="6" ry="9" fill="url(#flameGrad)"/>
+                <ellipse cx="140" cy="31.5" rx="3" ry="5" fill="url(#flameCore)"/>
+              </g>
+            </g>
+            <g class="candle">
+              <rect x="164" y="52" width="8" height="34" rx="2" fill="#f4aFC6"/>
+              <rect x="164" y="52" width="8" height="34" rx="2" fill="url(#cakeTopIcing)" opacity="0.35"/>
+              <line x1="168" y1="52" x2="168" y2="46" stroke="#6e4b57" stroke-width="1.2" stroke-linecap="round"/>
+              <g class="flame flame-3" filter="url(#flameGlow)">
+                <ellipse cx="168" cy="38" rx="5.5" ry="8" fill="url(#flameGrad)"/>
+                <ellipse cx="168" cy="40" rx="2.8" ry="4.5" fill="url(#flameCore)"/>
+              </g>
+            </g>
+          </g>
+          <g class="cake-sparkles" fill="#f6d6a8">
+            <path class="twinkle t2" d="M58 70 l1.8 4.5 4.5 1.8-4.5 1.8-1.8 4.5-1.8-4.5-4.5-1.8 4.5-1.8z"/>
+            <path class="twinkle t1" d="M222 62 l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
+            <path class="twinkle t3" d="M38 130 l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z"/>
+            <path class="twinkle t2" d="M242 140 l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: CARTA (PARTE 2) ==================== -->
+    <section class="card-view" id="cardView" aria-label="Detalles de la invitación" aria-hidden="true">
+      <button class="back-btn" id="btnBack" type="button" aria-label="Volver al sobre">
+        <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+          <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Volver</span>
+      </button>
+      <div class="card-envelope-backdrop" aria-hidden="true">
+        <div class="backdrop-flap"></div>
+        <div class="backdrop-body"></div>
+      </div>
+      <article class="invitation-card" id="invitationCard">
+        <div class="card-inner">
+          <p class="card-eyebrow">Estás invitado/a</p>
+          <p class="card-phrase">"Una noche para celebrar juntos"</p>
+          <div class="card-divider" aria-hidden="true"><span class="divider-heart">♡</span></div>
+          <p class="card-label">Cumpleaños de</p>
+          <h2 class="card-name">Ana</h2>
+          <div class="card-info">
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+              </span>
+              <div class="info-text">
+                <span class="info-main">Domingo 13 de diciembre</span>
+                <span class="info-sub">21:00 hs</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.7"/></svg>
+              </span>
+              <div class="info-text">
+                <span class="info-main">Barro, Paso San Francisco</span>
+                <span class="info-sub">Casa N° 35</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="countdown" id="countdown" aria-label="Cuenta regresiva para el cumpleaños">
+            <p class="countdown-label">Faltan</p>
+            <div class="countdown-grid">
+              <div class="countdown-unit">
+                <span class="countdown-number" id="cd-days">--</span>
+                <span class="countdown-text">días</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-unit">
+                <span class="countdown-number" id="cd-hours">--</span>
+                <span class="countdown-text">hs</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-unit">
+                <span class="countdown-number" id="cd-mins">--</span>
+                <span class="countdown-text">min</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-unit">
+                <span class="countdown-number" id="cd-secs">--</span>
+                <span class="countdown-text">seg</span>
+              </div>
+            </div>
+            <p class="countdown-message" id="countdownMessage" aria-live="polite"></p>
+          </div>
+
+          <div class="card-actions">
+            <a class="btn btn-primary" id="btnRsvp" href="https://wa.me/5493837692939?text=%C2%A1Ah%C3%AD%20estar%C3%A9!%20%F0%9F%8E%89%F0%9F%92%96" target="_blank" rel="noopener noreferrer">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.38.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.13-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.38 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.64.95.97-3.55-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.02c0 5.46-4.45 9.9-9.99 9.9zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+              </span>
+              <span class="btn-label">Confirmar<br>asistencia</span>
+            </a>
+            <a class="btn btn-secondary" id="btnMap" href="https://maps.app.goo.gl/m4t92eLa4UBEyzv47" target="_blank" rel="noopener noreferrer">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.7"/></svg>
+              </span>
+              <span class="btn-label">Ubicación</span>
+            </a>
+          </div>
+          <p class="card-footer">¡Te espero!</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <audio id="paperSound" preload="auto" src="assets/Musica/Papel.mp3"></audio>
+  <audio id="bgMusic" preload="auto" src="assets/Musica/Musica.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
